@@ -1,0 +1,71 @@
+#include <stdio.h>
+
+#define MAX_TENANTS 3
+
+// Structure for a Tenant
+struct Tenant {
+    char name[50];
+    float rent_due;
+    float rent_paid;
+};
+
+int main() {
+    struct Tenant tenants[MAX_TENANTS];
+    int num_tenants = 0;
+    int choice;
+
+    do {
+        // Menu options
+        printf("------------------------------------------");
+        printf("\n    ******** Rent Collection ********\n------------------------------------------\n");
+        printf("1. Add Tenant\n");
+        printf("2. Collect Rent\n");
+        printf("3. Show Rent Status\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            if (num_tenants < MAX_TENANTS) {
+                printf("Enter tenant name: ");
+                getchar();  // To consume the newline left by scanf
+                fgets(tenants[num_tenants].name, sizeof(tenants[num_tenants].name), stdin);
+                printf("Enter rent due for %s: ", tenants[num_tenants].name);
+                scanf("%f", &tenants[num_tenants].rent_due);
+                tenants[num_tenants].rent_paid = 0; // Initial rent paid is 0
+                num_tenants++;
+                printf("Tenant added successfully!\n");
+            } else {
+                printf("Tenant limit reached.\n");
+            }
+        } 
+        else if (choice == 2) {
+            int tenant_index;
+            printf("Enter tenant index (0 to %d): ", num_tenants - 1);
+            scanf("%d", &tenant_index);
+
+            if (tenant_index >= 0 && tenant_index < num_tenants) {
+                float payment;
+                printf("Enter payment for %s: ", tenants[tenant_index].name);
+                scanf("%f", &payment);
+                tenants[tenant_index].rent_paid += payment;
+                printf("Rent collected! Total paid: %.2f\n", tenants[tenant_index].rent_paid);
+            } else {
+                printf("Invalid tenant index.\n");
+            }
+        } 
+        else if (choice == 3) {
+            printf("\n--- Rent Status ---\n");
+            for (int i = 0; i < num_tenants; i++) {
+                printf("%s | Rent Due: %.2f | Rent Paid: %.2f\n", 
+                        tenants[i].name, tenants[i].rent_due, tenants[i].rent_paid);
+            }
+        }
+        else if (choice != 4) {
+            printf("Invalid choice, try again.\n");
+        }
+    } while (choice != 4);
+
+    printf("Exiting program.\n");
+    return 0;
+}
